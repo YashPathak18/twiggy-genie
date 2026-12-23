@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     database_url: str
     app_env: str = "development"
     log_level: str = "INFO"
+    token_ttl_hours: int = Field(default=168, ge=1, le=720)
+    eval_token_ttl_hours: int = Field(default=168, ge=1, le=720)
+    auth_rate_limit_per_minute: int = Field(default=20, ge=1)
+    eval_rate_limit_per_minute: int = Field(default=60, ge=1)
     data_dir: Path = Path(__file__).resolve().parents[3] / "data"
 
     @field_validator("database_url")
