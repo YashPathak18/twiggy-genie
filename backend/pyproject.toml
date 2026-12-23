@@ -8,8 +8,10 @@ dependencies = [
   "sqlalchemy[asyncio]>=2.0",
   "asyncpg",
   "alembic",
-  "pydantic>=2",
+  "pydantic[email]>=2",
   "pydantic-settings",
+  "argon2-cffi>=25.1.0",
+  "tzdata; sys_platform == 'win32'",
 ]
 
 [dependency-groups]
@@ -24,7 +26,7 @@ select = ["E", "F", "I", "UP", "B", "S", "ASYNC"]
 
 [tool.ruff.lint.per-file-ignores]
 "alembic/versions/**" = ["E501"]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S105", "S106"]
 
 [tool.mypy]
 strict = true

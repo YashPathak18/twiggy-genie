@@ -1,10 +1,11 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI
 from sqlalchemy import text
 
+from app.api.errors import register_error_handlers
+from app.api.routes import auth, eval_token
 from app.core.config import get_settings
-from app.core.errors import AppError
 from app.core.logging import configure_logging
+from app.core.rate_limit import RateLimiter
 from app.db.session import get_sessionmaker
 
 
@@ -14,10 +15,10 @@ def create_app() -> FastAPI:
     docs = None if settings.app_env == "production" else "/docs"
     app = FastAPI(title="Twiggy Commerce API", docs_url=docs, redoc_url=None)
 
-    @app.exception_handler(AppError)
-    async def handle_app_error(_: Request, error: AppError) -> JSONResponse:
-        body = {"error": {"code": error.code, "message": error.message}}
-        return JSONResponse(body, status_code=error.status_code)
+    app.state.rate_limiter = RateLimiter()
+    register_error_handlers(app)
+    app.include_router(auth.router)
+    app.include_router(eval_token.router)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:
