@@ -15,6 +15,9 @@ class Settings(BaseSettings):
     eval_token_ttl_hours: int = Field(default=168, ge=1, le=720)
     auth_rate_limit_per_minute: int = Field(default=20, ge=1)
     eval_rate_limit_per_minute: int = Field(default=60, ge=1)
+    enforce_opening_hours: bool = False  # is_open is always enforced
+    eta_road_factor: float = Field(default=1.3, ge=1)
+    eta_speed_kmh: float = Field(default=25, gt=0)
     data_dir: Path = Path(__file__).resolve().parents[3] / "data"
 
     @field_validator("database_url")
