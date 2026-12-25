@@ -1,5 +1,7 @@
 """One error shape for every REST response."""
 
+from typing import Any
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -15,7 +17,9 @@ async def handle_app_error(_: Request, error: Exception) -> JSONResponse:
         headers["WWW-Authenticate"] = "Bearer"
     elif error.status_code == 429:
         headers["Retry-After"] = "60"
-    body = {"error": {"code": error.code, "message": error.message}}
+    body: dict[str, dict[str, Any]] = {"error": {"code": error.code, "message": error.message}}
+    if error.details:
+        body["error"]["details"] = error.details
     return JSONResponse(body, status_code=error.status_code, headers=headers)
 
 
