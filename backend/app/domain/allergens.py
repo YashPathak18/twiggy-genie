@@ -1,5 +1,8 @@
 """Turn what a user typed into known allergens. Anything unknown is refused, never ignored."""
 
+import re
+
+from app.domain.violations import Rule, Violation
 from app.domain.vocabulary import Allergen
 
 # Synonyms may only widen a restriction, never narrow it.
@@ -31,3 +34,27 @@ def normalize_allergens(values: list[str]) -> list[str]:
         else:
             raise UnknownAllergenError(value)
     return sorted(allergen.value for allergen in found)
+
+
+# Fish has no tag in the dataset, so these words in a dish name count as fish.
+_FISH_NAME = re.compile(
+    r"\b(fish|pomfret|surmai|rohu|hilsa|tuna|salmon|mackerel|bangda|sardine|anchovy|basa)\b",
+    re.IGNORECASE,
+)
+
+
+def allergen_violation(
+    avoid: frozenset[Allergen], dish_name: str, dish_allergens: list[str] | None
+) -> Violation | None:
+    if not avoid:
+        return None
+    # A missing list or a tag we do not understand cannot be proven safe.
+    if dish_allergens is None or any(tag not in Allergen for tag in dish_allergens):
+        return Violation(Rule.ALLERGEN, "This dish has unreadable allergen information.")
+    present = {Allergen(tag) for tag in dish_allergens}
+    if _FISH_NAME.search(dish_name):
+        present.add(Allergen.FISH)
+    found = sorted(allergen.value for allergen in present & avoid)
+    if found:
+        return Violation(Rule.ALLERGEN, f"Contains {', '.join(found)}, which you avoid.")
+    return None

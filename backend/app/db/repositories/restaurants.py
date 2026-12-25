@@ -13,3 +13,7 @@ async def find_city_centre(session: AsyncSession, city_key: str) -> tuple[str, f
     )
     row = result.one_or_none()
     return None if row is None else (row[0], float(row[1]), float(row[2]))
+
+
+async def get(session: AsyncSession, restaurant_id: str) -> Restaurant | None:
+    return await session.get(Restaurant, restaurant_id)

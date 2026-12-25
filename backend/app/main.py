@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.api.errors import register_error_handlers
-from app.api.routes import auth, eval_token
+from app.api.routes import auth, cart, eval_token, profile, restaurants
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.core.rate_limit import RateLimiter
@@ -19,6 +19,9 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
     app.include_router(auth.router)
     app.include_router(eval_token.router)
+    app.include_router(profile.router)
+    app.include_router(restaurants.router)
+    app.include_router(cart.router)
 
     @app.get("/api/health")
     async def health() -> dict[str, str]:
