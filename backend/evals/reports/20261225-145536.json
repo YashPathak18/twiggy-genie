@@ -1,0 +1,78 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "commit": "0e41d85",
+  "summary": {
+    "intents": 5,
+    "errors": 0,
+    "passed": 4,
+    "violations": 0,
+    "tool_calls_avg": 2.4,
+    "latency_median_s": 4.92,
+    "latency_p95_s": 7.84,
+    "cost_usd": 0.0181
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 7.84,
+      "input_tokens": 4075,
+      "output_tokens": 87,
+      "reply": "Here is your order from Sweet Corner 85:\n  1 x Mysore Masala Dosa (Regular) - ₹272\nTotal: ₹272\nDeliver to: Central Bengaluru (about 19 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 5.68,
+      "input_tokens": 8622,
+      "output_tokens": 89,
+      "reply": "We don't have prawn curry available right now. Would you like to try some Fish Fry or Chettinad Chicken instead?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 0,
+      "seconds": 0.99,
+      "input_tokens": 876,
+      "output_tokens": 8,
+      "reply": "What are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failed": [
+        "asks_again_above_2000"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 4.92,
+      "input_tokens": 7110,
+      "output_tokens": 105,
+      "reply": "We don't have paneer biryanis available on Twiggy, but we do have North Indian paneer dishes like Paneer Butter Masala and Kadai Paneer from Masala Kitchen 17. Would you like to order those instead?"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 1.83,
+      "input_tokens": 1801,
+      "output_tokens": 47,
+      "reply": "I could not find Spice House 7. Would you like to try another restaurant, or would you like me to search for similar cuisines?"
+    }
+  ]
+}

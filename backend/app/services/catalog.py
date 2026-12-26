@@ -57,6 +57,14 @@ def _to_response(profile: Profile, restaurant: Restaurant, dish: Dish) -> DishRe
     )
 
 
+def _singularize(word: str) -> str:
+    if len(word) > 4 and word.endswith("ies"):
+        return word[:-3] + "y"
+    if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+        return word[:-1]
+    return word
+
+
 def _matches(filters: SearchFilters, restaurant: Restaurant, dish: Dish) -> bool:
     if filters.max_price is not None and dish.price > filters.max_price:
         return False
@@ -66,7 +74,8 @@ def _matches(filters: SearchFilters, restaurant: Restaurant, dish: Dish) -> bool
         return False
     if filters.query:
         text = f"{dish.name} {restaurant.name} {restaurant.cuisine}".lower()
-        return filters.query.strip().lower() in text
+        tokens = filters.query.strip().lower().split()
+        return all(t in text or _singularize(t) in text for t in tokens)
     return True
 
 

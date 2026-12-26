@@ -9,7 +9,7 @@ from app.domain.restrictions import Restrictions
 from app.domain.vocabulary import Allergen, Diet
 
 _CAP = re.compile(
-    r"(?:under|below|less than|within|max(?:imum)?|up ?to|budget(?: of| is)?)\s*"
+    r"(?:under|below|less than|within|max(?:imum)?|up ?to|budget(?: (?:of|is))?(?: now)?)\s*"
     r"(?:₹|rs\.?|inr)?\s*(\d{2,6})\b(?!\s*(?:min|hour|hr|km))",
     re.IGNORECASE,
 )

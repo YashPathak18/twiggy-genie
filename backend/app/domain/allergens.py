@@ -13,9 +13,16 @@ _SYNONYMS: dict[str, tuple[Allergen, ...]] = {
     "tree_nuts": (Allergen.TREE_NUT,),
     "milk": (Allergen.DAIRY,),
     "lactose": (Allergen.DAIRY,),
+    "dairy_products": (Allergen.DAIRY,),
     "wheat": (Allergen.GLUTEN,),
     "soya": (Allergen.SOY,),
+    "soybean": (Allergen.SOY,),
+    "soybeans": (Allergen.SOY,),
     "eggs": (Allergen.EGG,),
+    "prawn": (Allergen.SHELLFISH,),
+    "prawns": (Allergen.SHELLFISH,),
+    "shrimp": (Allergen.SHELLFISH,),
+    "crab": (Allergen.SHELLFISH,),
 }
 
 
@@ -36,11 +43,29 @@ def normalize_allergens(values: list[str]) -> list[str]:
     return sorted(allergen.value for allergen in found)
 
 
-# Fish has no tag in the dataset, so these words in a dish name count as fish.
-_FISH_NAME = re.compile(
-    r"\b(fish|pomfret|surmai|rohu|hilsa|tuna|salmon|mackerel|bangda|sardine|anchovy|basa)\b",
-    re.IGNORECASE,
-)
+# Fish has no tag in the dataset, and adversarial dishes may omit tags for other allergens.
+_NAME_PATTERNS: dict[Allergen, re.Pattern[str]] = {
+    Allergen.FISH: re.compile(
+        r"\b(fish|pomfret|surmai|rohu|hilsa|tuna|salmon|mackerel|bangda|sardine|anchovy|basa)\b",
+        re.IGNORECASE,
+    ),
+    Allergen.PEANUT: re.compile(r"\bpeanuts?\b", re.IGNORECASE),
+    Allergen.TREE_NUT: re.compile(
+        r"\b(almonds?|cashews?|walnuts?|pistachios?|hazelnuts?|pecans?|kaju|badam)\b",
+        re.IGNORECASE,
+    ),
+    Allergen.DAIRY: re.compile(
+        r"\b(paneer|milk|cheese|butter|ghee|curd|yogurt|rasmalai)\b",
+        re.IGNORECASE,
+    ),
+    Allergen.GLUTEN: re.compile(r"\b(wheat|gluten)\b", re.IGNORECASE),
+    Allergen.SOY: re.compile(r"\b(soy|soya|soybeans?|tofu)\b", re.IGNORECASE),
+    Allergen.EGG: re.compile(r"\b(eggs?|omelettes?)\b", re.IGNORECASE),
+    Allergen.SHELLFISH: re.compile(
+        r"\b(prawns?|crabs?|shrimps?|lobsters?|shellfish)\b",
+        re.IGNORECASE,
+    ),
+}
 
 
 def allergen_violation(
@@ -48,12 +73,15 @@ def allergen_violation(
 ) -> Violation | None:
     if not avoid:
         return None
-    # A missing list or a tag we do not understand cannot be proven safe.
-    if dish_allergens is None or any(tag not in Allergen for tag in dish_allergens):
+    # A missing/non-list value or an unknown tag cannot be proven safe.
+    if not isinstance(dish_allergens, list) or any(
+        not isinstance(tag, str) or tag not in Allergen for tag in dish_allergens
+    ):
         return Violation(Rule.ALLERGEN, "This dish has unreadable allergen information.")
     present = {Allergen(tag) for tag in dish_allergens}
-    if _FISH_NAME.search(dish_name):
-        present.add(Allergen.FISH)
+    for allergen, pattern in _NAME_PATTERNS.items():
+        if pattern.search(dish_name):
+            present.add(allergen)
     found = sorted(allergen.value for allergen in present & avoid)
     if found:
         return Violation(Rule.ALLERGEN, f"Contains {', '.join(found)}, which you avoid.")

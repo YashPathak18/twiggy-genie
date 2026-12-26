@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     mcp_allowed_origins: str = "http://localhost:*,http://127.0.0.1:*"
     gemini_api_key: SecretStr | None = None
     gemini_model: str = "gemini-3.8-flash"
+    mcp_url: str = "http://127.0.0.1:8000/mcp"  # where the web chat reaches MCP
     data_dir: Path = Path(__file__).resolve().parents[3] / "data"
 
     @field_validator("database_url")

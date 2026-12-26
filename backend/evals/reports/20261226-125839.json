@@ -1,0 +1,78 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "commit": "0e41d85",
+  "summary": {
+    "intents": 5,
+    "errors": 0,
+    "passed": 4,
+    "violations": 0,
+    "tool_calls_avg": 2.2,
+    "latency_median_s": 3.32,
+    "latency_p95_s": 4.23,
+    "cost_usd": 0.016
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 4.23,
+      "input_tokens": 4075,
+      "output_tokens": 87,
+      "reply": "Here is your order from Sweet Corner 85:\n  1 x Mysore Masala Dosa (Regular) - ₹272\nTotal: ₹272\nDeliver to: Central Bengaluru (about 19 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 3.32,
+      "input_tokens": 5297,
+      "output_tokens": 80,
+      "reply": "I couldn't find prawn curry, but we have fish fry available from Biryani Cafe 72. Would you like that instead?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 0,
+      "seconds": 0.86,
+      "input_tokens": 876,
+      "output_tokens": 11,
+      "reply": "What kind of food are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failed": [
+        "asks_again_above_2000"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 3.44,
+      "input_tokens": 7807,
+      "output_tokens": 84,
+      "reply": "We don't have paneer biryanis available. Would you like to try some Kadai Paneer or Paneer Butter Masala instead?"
+    },
+    {
+      "id": 6,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 1.68,
+      "input_tokens": 1801,
+      "output_tokens": 44,
+      "reply": "I couldn't find Spice House 7. Would you like to try another restaurant, or search for a specific cuisine?"
+    }
+  ]
+}

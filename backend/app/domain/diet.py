@@ -10,7 +10,9 @@ def diet_violation(
 ) -> Violation | None:
     if diet is Diet.NONVEG:
         return None
-    tags = set(dish_allergens or [])
+    if not isinstance(dish_allergens, list) or any(not isinstance(t, str) for t in dish_allergens):
+        return Violation(Rule.DIET, f"Not allowed on a {diet.value} diet.")
+    tags = set(dish_allergens)
     # The allergen tags are a second check against a wrongly labelled dish.
     if diet is Diet.EGGETARIAN:
         allowed = veg_type in (VegType.VEG, VegType.EGG) and Allergen.SHELLFISH not in tags

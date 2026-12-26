@@ -35,6 +35,13 @@ async def handle_validation_error(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse(body, status_code=422)
 
 
+async def handle_unexpected_error(_: Request, __: Exception) -> JSONResponse:
+    """Never leak tracebacks or internal details to API callers."""
+    body = {"error": {"code": "internal_error", "message": "Internal server error."}}
+    return JSONResponse(body, status_code=500)
+
+
 def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(AppError, handle_app_error)
     app.add_exception_handler(RequestValidationError, handle_validation_error)
+    app.add_exception_handler(Exception, handle_unexpected_error)

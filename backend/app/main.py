@@ -1,13 +1,14 @@
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from mcp.server.transport_security import TransportSecuritySettings
 from sqlalchemy import text
+from starlette.responses import Response
 from starlette.routing import Route
 
 from app.api.errors import register_error_handlers
-from app.api.routes import auth, cart, eval_token, orders, profile, restaurants
+from app.api.routes import auth, cart, chat, eval_token, orders, profile, restaurants
 from app.core.config import get_settings
 from app.core.logging import configure_logging
 from app.core.rate_limit import RateLimiter
@@ -15,6 +16,7 @@ from app.db.session import get_sessionmaker
 from app.db.session_factory import SessionFactory, default_sessions
 from app.mcp_server.auth import BearerAuth
 from app.mcp_server.server import build_mcp
+from app.services.chat import ChatSessions
 
 
 def _split(value: str) -> list[str]:
@@ -44,6 +46,16 @@ def create_app(sessions: SessionFactory = default_sessions) -> FastAPI:
 
     app = FastAPI(title="Twiggy Commerce API", docs_url=docs, redoc_url=None, lifespan=lifespan)
 
+    @app.middleware("http")
+    async def security_headers(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
     app.state.rate_limiter = RateLimiter()
     register_error_handlers(app)
     app.include_router(auth.router)
@@ -52,6 +64,8 @@ def create_app(sessions: SessionFactory = default_sessions) -> FastAPI:
     app.include_router(restaurants.router)
     app.include_router(cart.router)
     app.include_router(orders.router)
+    app.state.chats = ChatSessions()
+    app.include_router(chat.router)
     guarded = BearerAuth(mcp_app, sessions, app.state.rate_limiter)
     app.router.routes.append(Route("/mcp", endpoint=guarded))
 

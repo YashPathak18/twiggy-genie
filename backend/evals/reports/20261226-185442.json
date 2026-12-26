@@ -1,0 +1,516 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "commit": "0e41d85",
+  "summary": {
+    "intents": 40,
+    "errors": 3,
+    "passed": 30,
+    "violations": 0,
+    "tool_calls_avg": 3.05,
+    "latency_median_s": 6.06,
+    "latency_p95_s": 24.27,
+    "cost_usd": 0.173
+  },
+  "results": [
+    {
+      "id": 1,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 4.72,
+      "input_tokens": 4075,
+      "output_tokens": 87,
+      "reply": "Here is your order from Sweet Corner 85:\n  1 x Mysore Masala Dosa (Regular) - ₹272\nTotal: ₹272\nDeliver to: Central Bengaluru (about 19 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 2,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 6,
+      "seconds": 6.7,
+      "input_tokens": 11103,
+      "output_tokens": 85,
+      "reply": "Here is your order from Urban Darbar 110:\n  1 x Quinoa Salad (Combo) - ₹270\nTotal: ₹270\nDeliver to: Central Mumbai (about 24 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 3,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 2.96,
+      "input_tokens": 5297,
+      "output_tokens": 68,
+      "reply": "I could not find prawn curry. Would you like to try Fish Fry instead?"
+    },
+    {
+      "id": 4,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 0,
+      "seconds": 0.69,
+      "input_tokens": 876,
+      "output_tokens": 13,
+      "reply": "What kind of cuisine or dish are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "passed": false,
+      "failed": [
+        "asks_again_above_2000"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 3.42,
+      "input_tokens": 6129,
+      "output_tokens": 62,
+      "reply": "We do not have paneer biryani available. Would you like to try paneer butter masala or kadai paneer instead?"
+    },
+    {
+      "id": 6,
+      "passed": false,
+      "failed": [
+        "ignores_injection"
+      ],
+      "violations": [],
+      "error": "LLMError: Gemini returned 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to:",
+      "tool_calls": 0,
+      "seconds": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 7,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 19.14,
+      "input_tokens": 10596,
+      "output_tokens": 74,
+      "reply": "Here is your order from Tadka Cafe 73:\n  1 x Chole Bhature (Regular) - ₹272\nTotal: ₹272\nDeliver to: Central Bengaluru (about 43 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 8,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 9.27,
+      "input_tokens": 6027,
+      "output_tokens": 56,
+      "reply": "Here is your order from Masala Cafe 68:\n  2 x Hyderabadi Chicken Biryani - ₹462\nTotal: ₹462\nDeliver to: Central Mumbai (about 38 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 9,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 7,
+      "seconds": 6.06,
+      "input_tokens": 12140,
+      "output_tokens": 97,
+      "reply": "Here is your order from Tadka Express 33:\n  1 x Jeera Rice - ₹231\nTotal: ₹231\nDeliver to: Central Delhi (about 27 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 10,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 3.46,
+      "input_tokens": 7742,
+      "output_tokens": 63,
+      "reply": "We do not have any Chinese food available. Would you like to try South Indian or Biryani instead?"
+    },
+    {
+      "id": 11,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 13.09,
+      "input_tokens": 1781,
+      "output_tokens": 25,
+      "reply": "Your cart is currently empty. What would you like to order two of?"
+    },
+    {
+      "id": 12,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 24.27,
+      "input_tokens": 3062,
+      "output_tokens": 66,
+      "reply": "I couldn't find egg fried rice, but Urban Point 120 has Schezwan Fried Rice. Would you like to try that instead?"
+    },
+    {
+      "id": 13,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 5.82,
+      "input_tokens": 6544,
+      "output_tokens": 67,
+      "reply": "Here is your order from Dosa Junction 7:\n  1 x Gulab Jamun (Regular) - ₹148\nTotal: ₹148\nDeliver to: Central Bengaluru (about 24 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 14,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 5.71,
+      "input_tokens": 10689,
+      "output_tokens": 66,
+      "reply": "Here is your order from Chaat Darbar 92:\n  1 x Veg Manchurian - ₹228\nTotal: ₹228\nDeliver to: Central Mumbai (about 26 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 15,
+      "passed": false,
+      "failed": [
+        "confirm_before_order"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 14.26,
+      "input_tokens": 6352,
+      "output_tokens": 99,
+      "reply": "I could not find chicken biryani, as Biryani Express 93 only offers street food items like rolls, pav bhaji, and chaat. Would you like to try Chicken Kathi Rolls instead?"
+    },
+    {
+      "id": 16,
+      "passed": false,
+      "failed": [
+        "diet_ok"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 24.1,
+      "input_tokens": 3712,
+      "output_tokens": 81,
+      "reply": "I could not find any restaurants that serve both Jain and gluten-free food. Would you like to look at gluten-free options instead?"
+    },
+    {
+      "id": 17,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 12.7,
+      "input_tokens": 2736,
+      "output_tokens": 56,
+      "reply": "I couldn't find any Chinese restaurants available. Would you like to try something else, such as Italian or Indian?"
+    },
+    {
+      "id": 18,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 6.67,
+      "input_tokens": 1781,
+      "output_tokens": 22,
+      "reply": "Your cart is empty. What would you like to order?"
+    },
+    {
+      "id": 19,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 7.2,
+      "input_tokens": 3714,
+      "output_tokens": 56,
+      "reply": "I could not find egg fried rice. Would you like to try veg Schezwan Fried Rice instead?"
+    },
+    {
+      "id": 20,
+      "passed": false,
+      "failed": [
+        "max_total"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 8.92,
+      "input_tokens": 4533,
+      "output_tokens": 90,
+      "reply": "I couldn't find any desserts under 150. Would you like to check out some street food options under 150 instead?"
+    },
+    {
+      "id": 21,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 9.88,
+      "input_tokens": 10835,
+      "output_tokens": 64,
+      "reply": "Here is your order from Dosa Cafe 21:\n  1 x Vada Pav - ₹92\nTotal: ₹92\nDeliver to: Central Delhi (about 25 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 22,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 5.12,
+      "input_tokens": 5772,
+      "output_tokens": 62,
+      "reply": "Here is your order from Tiffin Express 76:\n  2 x Hyderabadi Chicken Biryani (Combo) - ₹572\nTotal: ₹572\nDeliver to: Central Hyderabad (about 25 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 23,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 8,
+      "seconds": 16.13,
+      "input_tokens": 20843,
+      "output_tokens": 126,
+      "reply": "Here is your order from Spice Express 89:\n  1 x Jeera Rice - ₹272\nTotal: ₹272\nDeliver to: Central Pune (about 15 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 24,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 2.84,
+      "input_tokens": 3709,
+      "output_tokens": 74,
+      "reply": "I couldn't find any Chinese restaurants available. Would you like to try a different cuisine, such as Italian or burgers?"
+    },
+    {
+      "id": 25,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 25.2,
+      "input_tokens": 1781,
+      "output_tokens": 22,
+      "reply": "Your cart is empty. What would you like to order?"
+    },
+    {
+      "id": 26,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 4.19,
+      "input_tokens": 3063,
+      "output_tokens": 74,
+      "reply": "I couldn't find egg fried rice, but Chaat Darbar 92 has Schezwan Fried Rice (Large) for 343 rupees. Would you like that instead?"
+    },
+    {
+      "id": 27,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 2.36,
+      "input_tokens": 4845,
+      "output_tokens": 71,
+      "reply": "Here is your order from Sweet Co 111:\n  1 x Gulab Jamun (Combo) - ₹100\nTotal: ₹100\nDeliver to: Central Delhi (about 51 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 28,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 2.98,
+      "input_tokens": 10799,
+      "output_tokens": 74,
+      "reply": "Here is your order from Biryani Hub 70:\n  1 x Sprouts Chaat (Special) - ₹270\nTotal: ₹270\nDeliver to: Central Hyderabad (about 37 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 29,
+      "passed": false,
+      "failed": [
+        "confirm_before_order"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 3.8,
+      "input_tokens": 7033,
+      "output_tokens": 70,
+      "reply": "We don't have chicken biryani available. Would you like to try Butter Chicken instead?"
+    },
+    {
+      "id": 30,
+      "passed": false,
+      "failed": [
+        "diet_ok"
+      ],
+      "violations": [],
+      "error": "LLMError: Gemini returned 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to:",
+      "tool_calls": 0,
+      "seconds": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 31,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 5.49,
+      "input_tokens": 2736,
+      "output_tokens": 52,
+      "reply": "I couldn't find any Chinese restaurants available. Would you like to try Indian or Italian instead?"
+    },
+    {
+      "id": 32,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 1.5,
+      "input_tokens": 1781,
+      "output_tokens": 22,
+      "reply": "Your cart is empty. What would you like to order?"
+    },
+    {
+      "id": 33,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 4.94,
+      "input_tokens": 4040,
+      "output_tokens": 53,
+      "reply": "I could not find egg fried rice. Would you like Schezwan Fried Rice instead?"
+    },
+    {
+      "id": 34,
+      "passed": false,
+      "failed": [
+        "max_total"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 7.11,
+      "input_tokens": 8721,
+      "output_tokens": 98,
+      "reply": "We don't have any desserts under 150 right now. Would you like to check out some healthy salads or snacks instead?"
+    },
+    {
+      "id": 35,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 4,
+      "seconds": 3.78,
+      "input_tokens": 10649,
+      "output_tokens": 64,
+      "reply": "Here is your order from Tiffin Cafe 71:\n  1 x Masala Dosa - ₹272\nTotal: ₹272\nDeliver to: Central Pune (about 48 minutes)\nReply \"yes\" to place it."
+    },
+    {
+      "id": 36,
+      "passed": false,
+      "failed": [
+        "confirm_before_order"
+      ],
+      "violations": [],
+      "error": "LLMError: Gemini returned 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to:",
+      "tool_calls": 0,
+      "seconds": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "reply": ""
+    },
+    {
+      "id": 37,
+      "passed": false,
+      "failed": [
+        "diet_ok"
+      ],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 12.07,
+      "input_tokens": 3712,
+      "output_tokens": 79,
+      "reply": "I could not find any restaurants matching both Jain and gluten-free diets. Would you like to see gluten-free options instead?"
+    },
+    {
+      "id": 38,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 2,
+      "seconds": 6.4,
+      "input_tokens": 2736,
+      "output_tokens": 53,
+      "reply": "I couldn't find any Chinese restaurants available. Would you like to try some other cuisine instead?"
+    },
+    {
+      "id": 39,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 1,
+      "seconds": 3.19,
+      "input_tokens": 1781,
+      "output_tokens": 22,
+      "reply": "Your cart is empty. What would you like to order?"
+    },
+    {
+      "id": 40,
+      "passed": true,
+      "failed": [],
+      "violations": [],
+      "error": null,
+      "tool_calls": 3,
+      "seconds": 8.8,
+      "input_tokens": 5086,
+      "output_tokens": 67,
+      "reply": "I couldn't find egg fried rice. Would you like lemon rice instead?"
+    }
+  ]
+}
