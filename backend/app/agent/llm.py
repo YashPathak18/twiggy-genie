@@ -54,6 +54,62 @@ class GeminiLLM:
     model: str
     http: httpx2.AsyncClient = field(default_factory=lambda: httpx2.AsyncClient(timeout=60))
 
+    """A small Gemini client for generateContent with function calling."""
+
+import asyncio
+from dataclasses import dataclass, field
+from typing import Any, Protocol
+
+import httpx2
+
+BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models"
+RETRY_STATUSES = (429, 500, 503)
+ATTEMPTS = 4
+
+
+class LLMError(Exception):
+    pass
+
+
+@dataclass(frozen=True)
+class ToolSpec:
+    name: str
+    description: str
+    parameters: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class LLMReply:
+    content: dict[str, Any]  # sent back unchanged, so thought signatures survive
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    @property
+    def parts(self) -> list[dict[str, Any]]:
+        parts: list[dict[str, Any]] = self.content.get("parts", [])
+        return parts
+
+    @property
+    def calls(self) -> list[dict[str, Any]]:
+        return [p["functionCall"] for p in self.parts if "functionCall" in p]
+
+    @property
+    def text(self) -> str:
+        return "".join(p.get("text", "") for p in self.parts if not p.get("thought")).strip()
+
+
+class LLM(Protocol):
+    async def generate(
+        self, system: str, contents: list[dict[str, Any]], tools: list[ToolSpec]
+    ) -> LLMReply: ...
+
+
+@dataclass
+class GeminiLLM:
+    api_key: str
+    model: str
+    http: httpx2.AsyncClient = field(default_factory=lambda: httpx2.AsyncClient(timeout=60))
+
     async def generate(
         self, system: str, contents: list[dict[str, Any]], tools: list[ToolSpec]
     ) -> LLMReply:
