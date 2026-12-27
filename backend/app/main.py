@@ -1,3 +1,4 @@
+
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
 
@@ -26,8 +27,11 @@ def _split(value: str) -> list[str]:
 def create_app(sessions: SessionFactory = default_sessions) -> FastAPI:
     settings = get_settings()
     configure_logging(settings.log_level)
+
     docs = None if settings.app_env == "production" else "/docs"
+
     mcp = build_mcp(sessions)
+
     mcp_app = mcp.streamable_http_app(
         streamable_http_path="/mcp",
         stateless_http=True,
@@ -44,36 +48,66 @@ def create_app(sessions: SessionFactory = default_sessions) -> FastAPI:
         async with mcp.session_manager.run():
             yield
 
-    app = FastAPI(title="Twiggy Commerce API", docs_url=docs, redoc_url=None, lifespan=lifespan)
+    app = FastAPI(
+        title="Twiggy Commerce API",
+        docs_url=docs,
+        redoc_url=None,
+        lifespan=lifespan,
+    )
 
     @app.middleware("http")
     async def security_headers(
-        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
     ) -> Response:
         response = await call_next(request)
+
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "DENY")
-        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Referrer-Policy",
+            "strict-origin-when-cross-origin",
+        )
+
         return response
 
     app.state.rate_limiter = RateLimiter()
+
     register_error_handlers(app)
+
+    # API routers
     app.include_router(auth.router)
     app.include_router(eval_token.router)
     app.include_router(profile.router)
     app.include_router(restaurants.router)
     app.include_router(cart.router)
     app.include_router(orders.router)
+
     app.state.chats = ChatSessions()
     app.include_router(chat.router)
-    guarded = BearerAuth(mcp_app, sessions, app.state.rate_limiter)
-    app.router.routes.append(Route("/mcp", endpoint=guarded))
 
+    # Root endpoint
+    @app.get("/")
+    async def root() -> dict[str, str]:
+        return {
+            "status": "healthy",
+            "service": "Twiggy Genie",
+            "message": "Backend is running successfully",
+            "mcp_endpoint": "/mcp",
+            "health_endpoint": "/api/health",
+        }
+
+    # Database health check
     @app.get("/api/health")
     async def health() -> dict[str, str]:
         async with get_sessionmaker()() as session:
             await session.execute(text("SELECT 1"))
+
         return {"status": "ok"}
+
+    # MCP endpoint with bearer authentication
+    guarded = BearerAuth(mcp_app, sessions, app.state.rate_limiter)
+    app.router.routes.append(Route("/mcp", endpoint=guarded))
 
     return app
 
